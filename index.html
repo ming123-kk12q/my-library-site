@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>今日推荐 · 我的私人图书馆</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 顶部导航 -->
+        <nav class="top-nav">
+            <div class="nav-title">📚 我的私人图书馆</div>
+            <div class="nav-actions">
+                <button id="searchBtn" class="icon-btn" aria-label="搜索">🔍</button>
+            </div>
+        </nav>
+
+        <!-- 搜索栏 -->
+        <div id="searchBar" class="search-bar hidden">
+            <input type="text" id="searchInput" placeholder="搜索书名、作者..." autocomplete="off">
+            <button id="closeSearch" class="icon-btn">✕</button>
+        </div>
+        <div id="searchResults" class="search-results hidden"></div>
+
+        <!-- 主内容区 -->
+        <main id="mainContent">
+            <!-- 日期牌 -->
+            <div class="date-badge" id="dateBadge"></div>
+
+            <!-- 今日主打 -->
+            <div class="hero-card" id="heroCard">
+                <div class="hero-cover" id="heroCover"></div>
+                <div class="hero-info">
+                    <h2 class="hero-title" id="heroTitle"></h2>
+                    <p class="hero-author" id="heroAuthor"></p>
+                    <span class="hero-category" id="heroCategory"></span>
+                </div>
+                <p class="hero-excerpt" id="heroExcerpt"></p>
+            </div>
+
+            <!-- 分类图例 -->
+            <div class="category-legend" id="categoryLegend"></div>
+
+            <!-- 推荐网格 -->
+            <div class="section-title">✨ 今日全部推荐</div>
+            <div class="recommend-grid" id="recommendGrid"></div>
+
+            <!-- 刷新提示 -->
+           <!-- 刷新提示 -->
+            <div class="refresh-hint">
+                <span>↕️ 下拉刷新，换一组推荐</span>
+            </div>
+
+            <!-- 分享和浏览按钮 -->
+            <div class="action-buttons">
+                <button id="shareBtn" class="share-btn">📤 复制书单分享给朋友</button>
+                <button class="browse-btn" onclick="window.location.href='all-books.html'">📚 浏览全部藏书</button>
+            </div>
+        </main>
+          <!-- 书籍详情弹窗 -->
+        <div id="detailModal" class="modal hidden">
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose">✕</button>
+                <div class="modal-cover" id="modalCover"></div>
+                <div class="modal-body">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalAuthor"></p>
+                    <div id="modalTags"></div>
+                    <p class="modal-intro" id="modalIntro"></p>
+                    <div class="modal-meta" id="modalMeta"></div>
+                </div>
+                <div class="similar-books">
+                    <h3>📚 同类推荐</h3>
+                    <div class="similar-scroll" id="similarScroll"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 提示消息 -->
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="books_data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
